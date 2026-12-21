@@ -1,0 +1,37 @@
+# Local multi-container topology demonstrating PostgreSQL 16 compatibility.
+# Usage: docker compose up --build
+# (Without DATABASE_URL the app defaults to container-local SQLite.)
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://coverslip:coverslip@postgres:5432/coverslip
+      MODEL_DIR: /app/artifacts/exported
+      INFERENCE_WORKERS: "2"
+      ORT_THREADS: "2"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: coverslip
+      POSTGRES_PASSWORD: coverslip
+      POSTGRES_DB: coverslip
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U coverslip -d coverslip"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

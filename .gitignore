@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local data, checkpoints, and exports
+artifacts/
+data/raw/
+data/processed/
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.db
+*.sqlite3
+
+# Environment & IDE
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/
+
+# Local private notes / agent instructions
+AGENTS.md
+AGENTS.local.md
+docs/IMPLEMENTATION_PLAN.md
+docs/model_architecture_sight_serve.html
+docs/stride_residual_explainer.html

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Coverslip logo">
+  <defs>
+    <linearGradient id="cs-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f1f30" />
+      <stop offset="100%" stop-color="#09131f" />
+    </linearGradient>
+    <linearGradient id="cs-accent" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="cs-sheen" x1="13" y1="13" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="cs-cell-a" cx="0.38" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.35" />
+    </radialGradient>
+    <radialGradient id="cs-cell-b" cx="0.4" cy="0.38" r="0.65">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.28" />
+    </radialGradient>
+  </defs>
+
+  <!-- Tile frame -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#cs-bg)" stroke="#1f344d" stroke-width="2" />
+
+  <!-- Subtle diagonal glass sheen hinting at a coverslip plate -->
+  <path d="M17 13h18L13 38V17a4 4 0 0 1 4-4Z" fill="url(#cs-sheen)" />
+
+  <!-- Subtle optical axis ticks -->
+  <path d="M32 10v8M32 46v8M10 32h8M46 32h8" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="1.5" stroke-linecap="round" />
+
+  <!-- Open four-corner coverslip / segmentation brackets -->
+  <path d="M13 22v-5a4 4 0 0 1 4-4h5M42 13h5a4 4 0 0 1 4 4v5M51 42v5a4 4 0 0 1-4 4h-5M22 51h-5a4 4 0 0 1-4-4v-5"
+        stroke="url(#cs-accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Dual touching cell nuclei (instance segmentation motif) -->
+  <circle cx="27" cy="30" r="11.5" fill="url(#cs-cell-a)" stroke="#2dd4bf" stroke-width="1.75" />
+  <circle cx="38.5" cy="36.5" r="8.5" fill="url(#cs-cell-b)" stroke="#38bdf8" stroke-width="1.75" />
+
+  <!-- Watershed separation arc highlight -->
+  <path d="M34.5 28.8a8.5 8.5 0 0 0-3.8 11.4" stroke="#e2f7f5" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2.4 2.2" />
+
+  <!-- Detected instance centroids -->
+  <circle cx="26.5" cy="29.5" r="2.2" fill="#f0fdfa" />
+  <circle cx="39" cy="36.8" r="1.8" fill="#f0f9ff" />
+</svg>

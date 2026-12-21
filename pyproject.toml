@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "coverslip"
+version = "0.1.1"
+description = "Pluggable PyTorch deep learning training, evaluation, and async web serving workbench."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "herrkaefer" }]
+requires-python = ">=3.12,<3.13"
+# Minimal serving dependencies: production Docker images can omit PyTorch entirely and
+# run ONNX Runtime + FastAPI + SQLAlchemy at ~300-500 MB image size.
+dependencies = [
+    "numpy>=2.0.0",
+    "pillow>=10.4.0",
+    "scipy>=1.14.0",
+    "onnxruntime>=1.20.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9.0",
+    "sqlalchemy[asyncio]>=2.0.35",
+    "aiosqlite>=0.20.0",
+    "psycopg[binary]>=3.2.0",
+    "alembic>=1.14.0",
+]
+
+[project.optional-dependencies]
+# Training/export-only dependencies (PyTorch + ONNX exporter). Not installed in serving image.
+train = [
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "onnx>=1.17.0",
+    "onnxscript>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/herrkaefer/coverslip"
+Repository = "https://github.com/herrkaefer/coverslip"
+Issues = "https://github.com/herrkaefer/coverslip/issues"
+
+[dependency-groups]
+# Local dev + CI installs the training stack because tests cover models/training/export.
+dev = [
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "onnx>=1.17.0",
+    "onnxscript>=0.1.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.27.0",
+    "ruff>=0.7.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/coverslip"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

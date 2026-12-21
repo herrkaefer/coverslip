@@ -1,0 +1,74 @@
+{
+  "bbbc038_fluorescence_train.png": {
+    "label": "BBBC038 Fluorescence (Train)",
+    "modality": "fluorescence",
+    "split": "train",
+    "description": "BBBC038v1 fluorescence nuclei \u00b7 train split \u00b7 ~30 nuclei in original GT"
+  },
+  "bbbc038_fluorescence_val.png": {
+    "label": "BBBC038 Fluorescence (Val)",
+    "modality": "fluorescence",
+    "split": "val",
+    "description": "BBBC038v1 fluorescence nuclei \u00b7 val split \u00b7 ~36 nuclei in original GT"
+  },
+  "bbbc038_fluorescence_test.png": {
+    "label": "BBBC038 Fluorescence (Test)",
+    "modality": "fluorescence",
+    "split": "test",
+    "description": "BBBC038v1 fluorescence nuclei \u00b7 test split \u00b7 ~28 nuclei in original GT"
+  },
+  "bbbc038_histology_train.png": {
+    "label": "BBBC038 Histology (Train)",
+    "modality": "histology",
+    "split": "train",
+    "description": "BBBC038v1 histology nuclei \u00b7 train split \u00b7 ~29 nuclei in original GT"
+  },
+  "bbbc038_histology_val.png": {
+    "label": "BBBC038 Histology (Val)",
+    "modality": "histology",
+    "split": "val",
+    "description": "BBBC038v1 histology nuclei \u00b7 val split \u00b7 ~30 nuclei in original GT"
+  },
+  "bbbc038_histology_test.png": {
+    "label": "BBBC038 Histology (Test)",
+    "modality": "histology",
+    "split": "test",
+    "description": "BBBC038v1 histology nuclei \u00b7 test split \u00b7 ~32 nuclei in original GT"
+  },
+  "bbbc038_brightfield_train.png": {
+    "label": "BBBC038 Brightfield (Train)",
+    "modality": "brightfield",
+    "split": "train",
+    "description": "BBBC038v1 brightfield nuclei \u00b7 train split \u00b7 ~27 nuclei in original GT"
+  },
+  "bbbc038_brightfield_val.png": {
+    "label": "BBBC038 Brightfield (Val)",
+    "modality": "brightfield",
+    "split": "val",
+    "description": "BBBC038v1 brightfield nuclei \u00b7 val split \u00b7 ~55 nuclei in original GT"
+  },
+  "bbbc038_brightfield_test.png": {
+    "label": "BBBC038 Brightfield (Test)",
+    "modality": "brightfield",
+    "split": "test",
+    "description": "BBBC038v1 brightfield nuclei \u00b7 test split \u00b7 ~39 nuclei in original GT"
+  },
+  "synthetic_touching_cells.png": {
+    "label": "Synthetic \u00b7 Touch + bubbles",
+    "modality": "synthetic",
+    "split": "ood",
+    "description": "Synthetic microscopy \u00b7 18 cells in GT \u00b7 out-of-distribution for BBBC038 models"
+  },
+  "synthetic_dense_field.png": {
+    "label": "Synthetic \u00b7 Dense field",
+    "modality": "synthetic",
+    "split": "ood",
+    "description": "Synthetic microscopy \u00b7 24 cells in GT \u00b7 out-of-distribution for BBBC038 models"
+  },
+  "synthetic_sparse_field.png": {
+    "label": "Synthetic \u00b7 Sparse field",
+    "modality": "synthetic",
+    "split": "ood",
+    "description": "Synthetic microscopy \u00b7 12 cells in GT \u00b7 out-of-distribution for BBBC038 models"
+  }
+}
